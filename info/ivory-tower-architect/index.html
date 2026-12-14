@@ -37,21 +37,21 @@
         <div class="container py-5">
             <div class="col-lg-9 col-xl-8 mx-auto fs-5">
                 <p>Many organizations still treat architecture as something separate from software development. Architects design a solution, draw diagrams, write guidelines and then hand the design over to the development teams. The teams are expected to simply follow the plan.</p>
-                <p>That sounds reasonable. In practice, it almost never works.</p>
-                <p>The reason is simple. Software development is unlike a construction project where someone draws up a blueprint once and everyone follows it to the letter. Building software is a learning process. As development progresses, teams gain new insights, run into technical constraints and discover unexpected dependencies. Business needs change, too. During implementation, teams often uncover issues that were hard to see when designing the architecture.</p>
+                <p>The handoff looks straightforward. The trouble starts when the team learns something that changes the design.</p>
+                <p>Building software is a learning process. As development progresses, teams discover unexpected dependencies, run into technical constraints and hear from users whose needs have changed.</p>
                 <p>When architects direct the work from an ivory tower, one of two things usually happens:</p>
                 <ol>
                     <li>The development team follows the design to the letter and delivers a less effective solution.</li>
                     <li>The development team departs from the design because reality turns out to be different.</li>
                 </ol>
-                <p>In many cases, the latter happens. Developers do this because they learn things during implementation that nobody knew when the architecture was designed, not because they refuse to follow instructions.</p>
+                <p>When developers depart from the plan, my first question is “What did we learn during implementation?” The answer often reveals an assumption worth revisiting.</p>
 
                 <h2 class="text-secondary mt-5 mb-3">The Myth of the Architect as Leader</h2>
                 <p>One common misconception is that the architect is the technical leader who decides how everything should be built.</p>
                 <p>That view dates back to a time when organizations had rigid hierarchies. Today, successful software teams rely on collaboration, ownership and continuous feedback.</p>
                 <p>Does that make architects obsolete? Quite the opposite.</p>
-                <p>But their value lies elsewhere than in issuing technical orders.</p>
-                <p>An architect is no “boss” dictating what everyone must do from on high. An architect facilitates discussion, sets direction, helps teams weigh their options, brings stakeholders together and makes technical risks visible.</p>
+                <p>Their real value comes from helping teams make better technical decisions.</p>
+                <p>An architect brings stakeholders together, helps the team weigh trade-offs and makes technical risks visible while there’s still time to act.</p>
                 <p>A good architect creates clarity.</p>
                 <p>A poor architect creates dependency.</p>
 
@@ -72,7 +72,7 @@
 
                 <h2 class="text-secondary mt-5 mb-3">Architecture Is an Iterative Process</h2>
                 <p>Modern product development is iterative. Architecture should be, too.</p>
-                <p>An architectural design is a hypothesis that teams need to keep testing, rather than a final destination.</p>
+                <p>An architectural design is a hypothesis. The team needs to keep testing it.</p>
                 <p>That means architects need to revisit questions like these regularly:</p>
                 <ul>
                     <li>Do our original assumptions still hold?</li>
@@ -82,6 +82,10 @@
                     <li>Do we need to adjust our design?</li>
                 </ul>
                 <p>The best architectures rarely emerge from working alone behind a screen or sitting in a governance meeting. They grow out of ongoing conversations between business stakeholders, architects and engineers.</p>
+                <h3 class="h4 mt-4">When a slow email service holds up checkout</h3>
+                <p>Imagine a checkout service that saves an order and waits for a confirmation email to go out before showing the customer a receipt. During testing, the email provider times out. The order is already in the database, but the customer sees an error and tries again.</p>
+                <p>I’d start by asking the product owner what we’re promising the customer when we say “Order confirmed.” If saving the order is enough, the team could save a pending email request in the same transaction and send it in the background. Checkout can now succeed during an email outage.</p>
+                <p>That decision creates new work. The team needs to retry failed deliveries, handle duplicates and notice when messages start piling up. Those are the trade-offs I’d want the architect and developers to review together.</p>
 
                 <h2 class="text-secondary mt-5 mb-3">Collaboration During Implementation Is Essential</h2>
                 <p>The most successful architects stay visibly involved throughout implementation.</p>
