@@ -65,41 +65,16 @@
                 <h2 class="text-secondary mt-5 mb-3">Pair Programming — Two Developers, One Goal</h2>
                 <p>In pair programming, two developers work together on the same task.</p>
                 <p>Typically, one person, the driver, writes the code. The other, the navigator, thinks through design choices, edge cases, testability and overall quality.</p>
-                <p>At first glance, this seems inefficient. Why have two people do the same job?</p>
-                <p>In practice, working together often saves time.</p>
-                <p>Working in pairs helps developers:</p>
-                <ul>
-                    <li>Spot mistakes earlier.</li>
-                    <li>Make better design decisions.</li>
-                    <li>Share knowledge as they work.</li>
-                    <li>Reduce the need for rework.</li>
-                    <li>Improve the quality of the codebase.</li>
-                </ul>
-                <p>Working alone may feel faster, but defects, technical debt and lost knowledge often make it more expensive for the team as a whole.</p>
-                <p>Pair programming lets developers build quality into the code from the start, while decisions are still easy to change.</p>
+                <p>Pairing takes two people’s time. I’d use it when the cost of a misunderstanding is high, especially for complex business rules or changes to critical code.</p>
+                <p>Imagine a customer returning one item from an order that qualified for a discount. The driver writes a test that refunds the full list price. The navigator asks, “What did the customer actually pay for that item?”</p>
+                <p>The pair checks the rule with the product owner. If the discount applies proportionally, a €40 item with a 10% discount earns a €36 refund. The test now records that decision for the next person who changes the calculation.</p>
                 <h2 class="text-secondary mt-5 mb-3">Ensemble Programming — Drawing on the Whole Team’s Expertise</h2>
                 <p>Ensemble programming takes the idea behind pairing a step further.</p>
                 <p>The entire team works on the same problem at the same time in a shared codebase. One person operates the keyboard while everyone else actively helps shape the solution.</p>
-                <p>For complex problems, this has several advantages:</p>
-                <ul>
-                    <li>Knowledge spreads across the team immediately.</li>
-                    <li>The team makes architectural choices together.</li>
-                    <li>New team members learn faster.</li>
-                    <li>People understand the reasoning behind decisions and are more likely to support them.</li>
-                    <li>Risks surface sooner.</li>
-                </ul>
-                <p>The result is a better solution and a stronger team.</p>
-                <p>What started as individual expertise becomes knowledge the whole team can draw on.</p>
+                <p>I’d bring the whole team together for a decision that cuts across several parts of the system, such as changing how refunds flow through billing, reporting and customer support. Each person can flag consequences the others might miss.</p>
+                <p>Once everyone agrees on the rule and the interfaces, smaller groups can implement the remaining work. A routine copy change rarely needs the whole team at the keyboard.</p>
                 <h2 class="text-secondary mt-5 mb-3">Better Conversations Lead to Better Software</h2>
-                <p>Many software problems have little to do with technology.</p>
-                <p>Bugs often reach production because:</p>
-                <ul>
-                    <li>Someone misinterpreted a requirement.</li>
-                    <li>Nobody checked an assumption.</li>
-                    <li>The team misunderstood what users needed.</li>
-                    <li>Team members had different mental models of how the system worked.</li>
-                </ul>
-                <p>Pair and ensemble programming bring these differences to light before the code reaches production.</p>
+                <p>Two developers can read the same requirement and picture different outcomes. Talking through a concrete example helps uncover those differences before they reach production.</p>
                 <p>Teams can spot potential problems early by making a habit of asking questions like these:</p>
                 <ul>
                     <li>“Why are we solving this problem?”</li>
@@ -109,17 +84,8 @@
                 </ul>
                 <p>As the quality of the conversation improves, so does the quality of the software.</p>
                 <h2 class="text-secondary mt-5 mb-3">Maintainability Starts with Shared Responsibility</h2>
-                <p>Writing maintainable software takes a team willing to share responsibility for the product. No individual programmer can carry that responsibility alone.</p>
-                <p>When several people contribute to design decisions, the team benefits from:</p>
-                <ul>
-                    <li>More consistent code.</li>
-                    <li>More consistent architectural choices.</li>
-                    <li>Less reliance on any one person.</li>
-                    <li>A higher bus factor, meaning the team can lose more people before critical knowledge disappears.</li>
-                    <li>Lower long-term maintenance costs.</li>
-                </ul>
-                <p>New developers can contribute sooner because they can learn directly from teammates. They spend less time tracking down the one person, document or forgotten ticket that holds the answer.</p>
-                <p>The system becomes easier to understand for everyone who works on it.</p>
+                <p>A practical test of shared ownership is what happens when the original author goes on holiday. Can a teammate explain the design, change a rule and release the fix with confidence?</p>
+                <p>Pairing during onboarding gives a new colleague a chance to make a real change while someone explains the decisions behind the code. Capturing those decisions in tests gives the next developer a place to start.</p>
                 <h2 class="text-secondary mt-5 mb-3">Psychological Safety Makes Collaboration Possible</h2>
                 <p>Pair and ensemble programming work best when people feel psychologically safe.</p>
                 <p>Developers need to feel comfortable saying:</p>
@@ -131,23 +97,10 @@
                 <p>Without that openness, collaboration can become an empty ritual. People hold back questions and keep different perspectives to themselves.</p>
                 <p>Teams become especially effective when they combine a culture of trust with close day-to-day collaboration.</p>
                 <h2 class="text-secondary mt-5 mb-3">The Business Value</h2>
-                <p>Investing in a safe workplace and collaborative development practices benefits employees and the business alike.</p>
-                <p>Organizations gain:</p>
-                <ul>
-                    <li>Higher software quality.</li>
-                    <li>Fewer production incidents.</li>
-                    <li>Faster knowledge sharing.</li>
-                    <li>Less dependence on individual experts.</li>
-                    <li>Shorter onboarding times.</li>
-                    <li>More predictable delivery.</li>
-                    <li>Lower maintenance costs.</li>
-                </ul>
-                <p>The result is software that works today and remains manageable and adaptable five or ten years from now.</p>
+                <p>Knowledge sharing takes time. To see whether it pays off, look at how long a new colleague takes to make a first change, how often work stalls while someone is away and how many defects reach production.</p>
+                <p>When more people can maintain the product, teams can plan deliveries with greater confidence and keep maintenance costs manageable as the software ages.</p>
                 <h2 class="text-secondary mt-5 mb-3">Conclusion</h2>
-                <p>Technology alone can’t guarantee high-quality software. How people work together ultimately determines how well a product works, how easy it is to maintain and how long it lasts.</p>
-                <p>Psychological safety gives people room to learn, exchange feedback and try new ideas. Pair and ensemble programming help teams share knowledge, catch mistakes early and make decisions together.</p>
-                <p>Together, these practices make software more robust, easier to maintain and more valuable to the organization.</p>
-                <p>If you want to build software that lasts, invest in code and tools, and above all in people and how they work together. That’s where long-term success begins.</p>
+                <p>For your next tricky change, invite a colleague to write the first test with you. Give the keyboard to the person who knows the code least well and give them time to ask questions. Afterwards, see whether both of you can explain the decision and make the next change independently.</p>
                 <div class="text-center mt-5">
                     <a class="btn btn-primary btn-xl" href="../../index.html">
                         <i class="fas fa-arrow-left me-2" aria-hidden="true"></i> Back to Home
